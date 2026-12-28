@@ -1319,6 +1319,11 @@ from datetime import datetime
 from .models import Diary_or_journal, User_table, Psychologist
 from google import genai
 import json, re
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
+
 
 # ================= CONFIG =================
 NEGATIVE_EMOTIONS = ["sad", "anxiety", "angry", "lonely"]
@@ -1328,7 +1333,7 @@ RECENT_ENTRIES_TO_CHECK = 5
 MIN_NEGATIVE_DAYS_FOR_SUGGESTION = 3
 
 # ================= GEMINI CLIENT =================
-client = genai.Client(api_key="AIzaSyDgSe5mfzzeqjAV6xv3OVXITljszXBy6jI")
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 # ================= MAIN VIEW =================
 @csrf_exempt
